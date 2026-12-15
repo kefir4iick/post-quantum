@@ -1,0 +1,121 @@
+lizard@lizard:~/Desktop/task2$ python3 verification.py
+FIPS 204: 1
+seed=204, trials per profile=30000, q=8380417, N=256
+
+1. exhaustive formula verification
+toy translation: all 25 shifts, 25 points each. pass
+ML-DSA-44: strict z count, LowBits count (8373508/8380417), signature size. pass
+ML-DSA-65: strict z count, LowBits count (8374128/8380417), signature size. pass
+ML-DSA-87: strict z count, LowBits count (8376560/8380417), signature size. pass
+
+2. acceptance probabilities (first two checks only)
+
+[ML-DSA-44] k=4, ell=4, eta=2, tau=39, beta=78, gamma1=131072, gamma2=95232, sig=2420 B
+  Exact : P_z=0.541471, P_r=0.429748, P_joint=0.232696, E_attempts=4.2974 (FIPS Table 1: 4.25)
+  Approx: exp P=0.235020 (E=4.2550), power P=0.234897 (E=4.2572)
+  MC z    : 16255/30000 | p=0.541833 | z=+0.126 | within 4 SE: True
+  MC r    : 12861/30000 | p=0.428700 | z=-0.367 | within 4 SE: True
+  MC joint:  6950/30000 | p=0.231667 | z=-0.422 | within 4 SE: True
+  MC E_attempts = 4.3165 | ct0 bound (159744 < 95232): False
+
+[ML-DSA-65] k=6, ell=5, eta=4, tau=49, beta=196, gamma1=524288, gamma2=261888, sig=3309 B
+  Exact : P_z=0.618891, P_r=0.315654, P_joint=0.195355, E_attempts=5.1189 (FIPS Table 1: 5.10)
+  Approx: exp P=0.196307 (E=5.0941), power P=0.196205 (E=5.0967)
+  MC z    : 18435/30000 | p=0.614500 | z=-1.566 | within 4 SE: True
+  MC r    :  9421/30000 | p=0.314033 | z=-0.604 | within 4 SE: True
+  MC joint:  5739/30000 | p=0.191300 | z=-1.772 | within 4 SE: True
+  MC E_attempts = 5.2274 | ct0 bound (200704 < 261888): True
+
+[ML-DSA-87] k=8, ell=7, eta=2, tau=60, beta=120, gamma1=524288, gamma2=261888, sig=4627 B
+  Exact : P_z=0.662382, P_r=0.389540, P_joint=0.258025, E_attempts=3.8756 (FIPS Table 1: 3.85)
+  Approx: exp P=0.259611 (E=3.8519), power P=0.259543 (E=3.8529)
+  MC z    : 19795/30000 | p=0.659833 | z=-0.934 | within 4 SE: True
+  MC r    : 11756/30000 | p=0.391867 | z=+0.826 | within 4 SE: True
+  MC joint:  7763/30000 | p=0.258767 | z=+0.294 | within 4 SE: True
+  MC E_attempts = 3.8645 | ct0 bound (245760 < 261888): True
+
+3. timing experiment (dummy)
+|t| > 4.5
+
+run 1, seed=304
+  early-exit      | n=12000 | mean0= 22014.7 ns | mean1=   349.3 ns | t= +894.904 | |t|>4.5: True
+  compare_digest  | n=12000 | mean0=   913.5 ns | mean1=   901.2 ns | t=   +1.080 | |t|>4.5: False
+
+run 2, seed=305
+  early-exit      | n=12000 | mean0= 68135.4 ns | mean1=  1146.2 ns | t= +219.191 | |t|>4.5: True
+  compare_digest  | n=12000 | mean0=  3318.4 ns | mean1=  3321.2 ns | t=   -0.075 | |t|>4.5: False
+
+run 3, seed=306
+  early-exit      | n=12000 | mean0= 35505.6 ns | mean1=   532.5 ns | t= +630.360 | |t|>4.5: True
+  compare_digest  | n=12000 | mean0=  1159.4 ns | mean1=  1163.4 ns | t=   -1.495 | |t|>4.5: False
+
+
+
+
+
+
+
+
+
+
+
+
+lizard@lizard:~/Desktop/task2$ PYTHONPATH=./lattice-estimator-main ~/miniforge3/envs/sage/bin/sage -python lattice_estimator.py
+Lattice Estimator: ML-DSA-44 vs weakened LWE model
+Cost model: RC.ADPS16; n=256*ell, m=256*k. uniform small coefficients.
+ML-DSA-44: n=1024, m=1024, q=8380417, Xs=Xe=Uniform(-2,2), sigma=1.414213562, sigma/q=1.687521710e-07
+ML-DSA-44 weakened (eta=1): n=1024, m=1024, q=8380417, Xs=Xe=Uniform(-1,1), sigma=0.816496581, sigma/q=9.742911134e-08
+
+ML-DSA-44: LWEParameters(n=1024, q=8380417, Xs=D(σ=1.41), Xe=D(σ=1.41), m=1024, tag=None)
+
+  primal uSVP: log2(rop)=123.808;          rop: ≈2^123.8
+         red: ≈2^123.8
+           δ: 1.003824
+           β:      424
+           d:     2002
+         tag:     usvp
+
+  primal BDD: log2(rop)=124.545;          rop: ≈2^124.5
+         red: ≈2^123.8
+         svp: ≈2^123.2
+           β:      424
+           η:      421
+           d:     2042
+         tag:      bdd
+
+  dual: log2(rop)=126.728;          rop: ≈2^126.7
+         mem: ≈2^98.8
+           m:     1024
+           β:      434
+           d:     2048
+           ↻:        1
+         tag:     dual
+  min over three methods: 123.808 bits (primal uSVP)
+
+ML-DSA-44 weakened (eta=1): LWEParameters(n=1024, q=8380417, Xs=D(σ=0.82), Xe=D(σ=0.82), m=1024, tag=None)
+
+  primal uSVP: log2(rop)=113.004;          rop: ≈2^113.0
+         red: ≈2^113.0
+           δ: 1.004074
+           β:      387
+           d:     1952
+         tag:     usvp
+
+  primal BDD: log2(rop)=113.865;          rop: ≈2^113.9
+         red: ≈2^113.0
+         svp: ≈2^112.7
+           β:      387
+           η:      385
+           d:     1971
+         tag:      bdd
+
+  dual: log2(rop)=115.632;          rop: ≈2^115.6
+         mem: ≈2^90.8
+           m:      996
+           β:      396
+           d:     2020
+           ↻:        1
+         tag:     dual
+  min over three methods: 113.004 bits (primal uSVP)
+
+difference in minima (standard minus weakened): 10.804 bits
